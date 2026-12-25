@@ -7,8 +7,8 @@
 <meta name="claude:search" content="A personal academic-style website for El-Mahdi Souilem with a short introduction, coursework and contact links. Serif headings, warm dark or light theme.">
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--text:#000;--muted:#df8b46;--line:#df8b46;--link:#000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--text:#fff;--muted:#df8b46;--line:#df8b46;--link:#fff}}
+:root{color-scheme:dark;--bg:#000;--text:#fff;--muted:#df8b46;--line:#df8b46;--link:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{color-scheme:light;--bg:#fff;--text:#000;--link:#000}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#000;--text:#fff;--muted:#df8b46;--line:#df8b46;--link:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -34,6 +34,8 @@ section:first-of-type{border:0;padding-top:0}
 a{color:var(--link);overflow-wrap:anywhere}
 ul{padding-left:1.1rem}
 @media (max-width:36rem){.intro{flex-direction:column-reverse;gap:0}.photo{margin-top:2rem}}
+nav a{border:2px solid transparent;border-radius:6px;padding:.25rem .5rem}
+nav a.on{border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -70,12 +72,14 @@ ul{padding-left:1.1rem}
 <style>.svg-inline--fa{height:1em;width:1.25em;vertical-align:-.125em;overflow:visible}</style>
 <script>
 const r=document.documentElement;
-try{const s=localStorage.getItem('theme');if(s)r.dataset.theme=s}catch(e){}
+try{const s=localStorage.getItem('theme-v2');if(s)r.dataset.theme=s}catch(e){}
 document.getElementById('t').onclick=()=>{
-const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const d=r.dataset.theme!=='light';
 r.dataset.theme=d?'light':'dark';
-try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}
+try{localStorage.setItem('theme-v2',r.dataset.theme)}catch(e){}
 };
+const links=document.querySelectorAll('nav a');
+links.forEach(a=>a.addEventListener('click',()=>links.forEach(x=>x.classList.toggle('on',x===a&&a.hash!=='#about'))));
 </script>
 </body>
 </html>
